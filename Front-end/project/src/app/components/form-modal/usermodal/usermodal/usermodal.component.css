@@ -1,0 +1,41 @@
+.custom-input {
+  width: 100%;
+  max-width: 360px;
+  padding: 10px 14px;
+  font-size: 15px;
+  border: 1px solid #d9d9d9;
+  border-radius: 8px;
+  background-color: #fff;
+  transition: all 0.25s ease;
+
+  &:focus {
+    outline: none;
+    border-color: #1890ff;
+    box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.15);
+  }
+
+  &:hover:not(:focus) {
+    border-color: #bfbfbf;
+  }
+
+  &::placeholder {
+    color: #a9a9a9;
+    opacity: 1;
+  }
+
+  &[type='date'],
+  &[type='file'] {
+    padding: 9px 14px;
+    line-height: 1.4;
+  }
+}
+
+th {
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+.input-blurred {
+  filter: blur(4);
+  -webkit-filter: blur(4px);
+}

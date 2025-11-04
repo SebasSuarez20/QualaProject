@@ -1,0 +1,58 @@
+<div class="table-operations" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+  <div class="left-buttons">
+    <button nz-button nzType="default">Ordenar por edad</button>
+  </div>
+
+  <div class="right-button">
+    <button nz-button nzType="primary" nzShape="round" (click)="this.openModal(null,'Insertar nuevo usuario')">
+      <i nz-icon nzType="plus" nzTheme="outline"></i>
+      Insertar usuario
+    </button>
+  </div>
+</div>
+
+<nz-table 
+  [nzData]="displayData"
+  [nzFrontPagination]="false"
+  [nzPageSize]="pageSize"
+  [nzTotal]="dataUser.length"
+  [(nzPageIndex)]="pageIndex"
+  (nzPageIndexChange)="onPageChange($event)"
+  [nzShowPagination]="true"
+  nzTableLayout="fixed">
+  <thead>
+    <tr>
+      <th></th>
+      <th>P. Nombre</th>
+      <th>S. Nombre</th>
+      <th>F. Nacimiento</th>
+      <th>Rol</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (data of this.displayData; track data) {
+      <tr>
+        <td style="text-align: center;">
+          <nz-avatar 
+            nzShape="circle" 
+            nzSize="large" 
+            [nzSrc]="data.routePhoto || 'https://cdn-icons-png.flaticon.com/512/149/149071.png'">
+          </nz-avatar>
+        </td>
+        <td>{{ data.firstName }}</td>
+        <td>{{ data.lastName }}</td>
+        <td>{{ data.birthDay | date:'dd-MM-yyyy' }}</td>
+        <td>{{ data.role }}</td>
+        <td style="text-align: center;">
+          <button nz-button nzType="link" nz-tooltip="Editar" (click)="this.openModal(data,'Actualizar el usuario')">
+            <i nz-icon nzType="edit" nzTheme="outline"></i>
+          </button>
+          <button nz-button nzType="link" nzDanger nz-tooltip="Eliminar" (click)="this.deleteElement(data.id)">
+            <i nz-icon nzType="delete" nzTheme="outline"></i>
+          </button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</nz-table>

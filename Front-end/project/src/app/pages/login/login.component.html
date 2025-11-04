@@ -1,0 +1,50 @@
+ <div class="login-page">
+  <div class="login-container">
+    <div class="login-brand">
+      <h1 nz-typography>SUCURSALES<span class="brand-accent">+</span></h1>
+      <p nz-typography type="secondary" >Gestión Inteligente de Redes Comerciales</p>
+    </div>
+
+    <div class="login-card">
+      <div class="login-icon">
+        <i nz-icon nzType="shop" nzTheme="outline" style="font-size: 28px; color: #1890ff;"></i>
+      </div>
+
+      <h2 nz-typography class="login-title">Bienvenido</h2>
+      <p nz-typography type="secondary" class="login-subtitle">Inicie sesión para acceder al sistema</p>
+
+      <form nz-form [nzLayout]="'vertical'" [formGroup]="this.formLogin">
+        <nz-form-item>
+          <nz-form-label nzRequired>Usuario</nz-form-label>
+          <nz-form-control nzErrorTip="Por favor ingrese su nombre de usuario">
+            <nz-input-group nzPrefixIcon="user">
+              <input nz-input placeholder="ej. administrador" class="input-global" formControlName="User" />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+        <nz-form-item>
+          <nz-form-label nzRequired>Contraseña</nz-form-label>
+          <nz-form-control nzErrorTip="Por favor ingrese su contraseña">
+            <nz-input-group nzPrefixIcon="lock">
+              <input nz-input type="password" placeholder="••••••••" class="input-global" formControlName="Password" />
+            </nz-input-group>
+          </nz-form-control>
+        </nz-form-item>
+
+       <nz-form-item>
+  <button nz-button nzType="primary" (click)="this.submit()" class="login-button" nzBlock>
+    <span>Iniciar Sesión</span>
+    <i nz-icon nzType="arrow-right" nzTheme="outline"></i>
+  </button>
+</nz-form-item>
+      </form>
+    </div>
+
+    <div class="login-footer">
+      <p nz-typography type="secondary">© {{ this.year  }} Sistema de Sucursales. Todos los derechos reservados.</p>
+    </div>
+  </div>
+
+  
+</div>

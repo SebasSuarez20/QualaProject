@@ -1,0 +1,100 @@
+<form nz-form [formGroup]="formUser" nzLayout="vertical">
+  <nz-row [nzGutter]="16">
+
+    <!-- Avatar (solo visible en modo update) -->
+    <nz-col nzSpan="24">
+      <div style="text-align: center; margin-bottom: 1rem;">
+        <nz-avatar
+          [nzSize]="100"
+          [nzSrc]="avatarUrl || 'https://cdn-icons-png.flaticon.com/512/149/149071.png'"
+          nzShape="circle"
+          style="cursor: pointer; border: 2px solid #e0e0e0;"
+          (click)="this.triggerEventFile()"
+        ></nz-avatar>
+        <p style="margin-top: 0.5rem; color: #888;">Haz clic en la imagen para cambiar la foto</p>
+        <input
+          type="file"
+          #fileInput
+          accept="image/*"
+          hidden
+          (change)="onFileSelected($event)"
+        />
+      </div>
+    </nz-col>
+
+ 
+
+    <!-- Primer Nombre -->
+    <nz-col nzSpan="12">
+      <nz-form-item>
+        <nz-form-label >Primer Nombre</nz-form-label>
+        <nz-form-control >
+          <input nz-input class="custom-input" formControlName="firstName" placeholder="Ingrese el primer nombre" />
+        </nz-form-control>
+      </nz-form-item>
+    </nz-col>
+
+    <!-- Apellido -->
+    <nz-col nzSpan="12">
+      <nz-form-item>
+        <nz-form-label >Apellido</nz-form-label>
+        <nz-form-control >
+          <input nz-input class="custom-input" formControlName="lastName" placeholder="Ingrese el apellido" />
+        </nz-form-control>
+      </nz-form-item>
+    </nz-col>
+
+    <!-- Usuario -->
+    <nz-col nzSpan="12">
+      <nz-form-item>
+        <nz-form-label >Usuario</nz-form-label>
+        <nz-form-control >
+          <input nz-input class="custom-input" formControlName="user" [ngClass]="[
+             this.data!=null ? 'input-blurred' : ''
+          ]" placeholder="Ingrese el usuario" />
+        </nz-form-control>
+      </nz-form-item>
+    </nz-col>
+
+    <!-- Contraseña -->
+    <nz-col nzSpan="12">
+      <nz-form-item>
+        <nz-form-label >Contraseña</nz-form-label>
+        <nz-form-control >
+          <input nz-input type="password" class="custom-input" [ngClass]="[
+             this.data!=null ? 'input-blurred' : ''
+          ]" formControlName="password" placeholder="Ingrese la contraseña" />
+        </nz-form-control>
+      </nz-form-item>
+    </nz-col>
+
+    <!-- Fecha de nacimiento -->
+    <nz-col nzSpan="12">
+      <nz-form-item>
+        <nz-form-label >Fecha de nacimiento</nz-form-label>
+        <nz-form-control >
+          <input nz-input class="custom-input" [max]="this.currentYer" type="date" formControlName="birthDay" />
+        </nz-form-control>
+      </nz-form-item>
+    </nz-col>
+
+    <!-- Rol -->
+    <nz-col nzSpan="12">
+      <nz-form-item>
+        <nz-form-label >Rol</nz-form-label>
+        <nz-form-control nzErrorTip="Seleccione un rol">
+          <nz-select formControlName="role" nzPlaceHolder="Seleccione un rol">
+            <nz-option nzLabel="Seleccione..." [nzValue]="null" [nzDisabled]="true"></nz-option>
+            <nz-option nzLabel="Administrador" nzValue="Admin"></nz-option>
+            <nz-option nzLabel="Usuario" nzValue="User"></nz-option>
+          </nz-select>
+        </nz-form-control>
+      </nz-form-item>
+    </nz-col>
+
+  </nz-row>
+
+  <div style="text-align: right; margin-top: 1rem;">
+    <button nz-button nzType="primary"  (click)="onsubmit()">Guardar</button>
+  </div>
+</form>

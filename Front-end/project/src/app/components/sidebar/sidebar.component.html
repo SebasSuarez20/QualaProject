@@ -1,0 +1,50 @@
+
+<div class="layout-container">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-content">
+      <div class="logo-section">
+        <i nz-icon nzType="branches" nzTheme="outline" class="logo-icon"></i>
+        <h2>SUCURSALES<span class="accent">+</span></h2>
+      </div>
+
+      <ul class="main-menu">
+        <li class="menu-item active" [routerLink]="['/index/dashboard']">
+          <i nz-icon nzType="home" nzTheme="outline"></i>
+          <span>Dashboard</span>
+        </li>
+        <li class="menu-item" [routerLink]="['/index/branch']" *appRoleDirective="['Admin','User']"  >
+         <i nz-icon nzType="shop" nzTheme="outline" ></i>
+          <span>Sucursales</span>
+        </li>
+        <li class="menu-item" [routerLink]="['/index/user']" *appRoleDirective="'Admin'" >
+          <i nz-icon nzType="team" nzTheme="outline" ></i>
+          <span>Usuarios</span>
+        </li>
+      </ul>
+    </div>
+
+    <!-- User Panel en la parte inferior -->
+    <div class="user-panel-bottom">
+      <div class="user-info">
+        <nz-avatar nzText="AD" [nzSrc]="this.avatarUrl || 'https://cdn-icons-png.flaticon.com/512/149/149071.png'" nzSize="small" class="avatar-bottom"></nz-avatar>
+        <div class="user-text">
+          <span class="username">{{this.fullName}}</span>
+          <span class="user-role">{{this.Rol}}</span>
+        </div>
+      </div>
+      <button nz-button nzType="text" class="logout-button" (click)="this.closeSession()">
+        <i nz-icon nzType="logout" nzTheme="outline"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <main class="content-area">
+      <nz-card class="main-card" nzHoverable>
+      <router-outlet></router-outlet>
+      </nz-card>
+    </main>
+  </div>
+</div>

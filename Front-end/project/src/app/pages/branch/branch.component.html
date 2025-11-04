@@ -1,0 +1,53 @@
+<div class="table-operations" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+  <div class="left-buttons">
+  </div>
+
+  <div class="right-button" *appRoleDirective="['Admin']">
+    <button nz-button nzType="primary" nzShape="round" (click)="this.openModal(null,'Insertar nueva sucursal')">
+      <i nz-icon nzType="plus" nzTheme="outline"></i>
+      Insertar sucursal
+    </button>
+  </div>
+</div>
+
+<nz-table
+  [nzData]="displayData"
+  [nzFrontPagination]="false"
+  [nzPageSize]="pageSize"
+  [nzTotal]="dataBranch.length"
+  [(nzPageIndex)]="pageIndex"
+  (nzPageIndexChange)="onPageChange($event)"
+  [nzShowPagination]="true"
+  nzTableLayout="fixed">
+
+  <thead>
+    <tr>
+      <th>Descripción</th>
+      <th>Dirección</th>
+      <th>Moneda</th>
+      <th>Usuario</th>
+      <th>F. Creación</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (data of displayData; track data) {
+      <tr>
+        <td>{{ data.descripcion }}</td>
+        <td>{{ data.direccion }}</td>
+        <td>{{ data.nameMoney }}</td>
+        <td>{{ data.nameUser }}</td>
+        <td>{{ data.fechaCreacion | date:'yyyy-MM-dd' }}</td>
+        <td style="text-align: center;">
+          <button nz-button nzType="link" nz-tooltip="Editar" (click)="openModal(data, 'Actualizar la sucursal')">
+            <i nz-icon nzType="edit" nzTheme="outline"></i>
+          </button>
+          <button nz-button nzType="link" nzDanger nz-tooltip="Eliminar" *appRoleDirective="['Admin']">
+            <i nz-icon nzType="delete" nzTheme="outline" (click)="deleteElement(data.id)"></i>
+          </button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</nz-table>

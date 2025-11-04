@@ -1,0 +1,66 @@
+<div class="dashboard-container">
+  <!-- Fila superior: 50% Sucursales + 50% TRM -->
+  <div nz-row [nzGutter]="16" class="top-row">
+    <!-- Card Sucursales (50%) -->
+    <div nz-col [nzXs]="24" [nzSm]="24" [nzMd]="12" [nzLg]="12" [nzXl]="12">
+      <nz-card class="metric-card">
+        <div class="metric-header">
+          <span class="metric-title">Sucursales</span>
+          <i nz-icon nzType="home" nzTheme="outline" class="metric-icon"></i>
+        </div>
+        <div class="metric-value">{{this.countBranch}}</div>
+      </nz-card>
+    </div>
+
+    <!-- Card TRM (50%) -->
+    <div nz-col [nzXs]="24" [nzSm]="24" [nzMd]="12" [nzLg]="12" [nzXl]="12">
+      <nz-card class="metric-card trm-card">
+        <div class="metric-header">
+          <span class="metric-title">TRM COP | USD</span>
+          <i nz-icon nzType="dollar" nzTheme="outline" class="metric-icon"></i>
+        </div>
+        <div class="metric-value">
+          <span class="currency-label">USD</span><br>
+          ${{this.trm  | numberFormat }}
+        </div>
+      </nz-card>
+    </div>
+  </div>
+
+  <!-- Fila inferior: Tabla de sucursales (100%) -->
+  <div nz-row [nzGutter]="16" class="bottom-row">
+
+    <div nz-col [nzXs]="24" [nzSm]="24" [nzMd]="24" [nzLg]="24" [nzXl]="24">
+          
+      <nz-card class="table-card">
+         <span class="metric-title"><strong>*Monedas asociadas al usuario actual</strong></span>
+        <nz-table #dataTable [nzData]="this.displayData"
+          [nzFrontPagination]="false"
+  [nzPageSize]="pageSize"
+  [nzTotal]="this.itemsMoney.length"
+  [(nzPageIndex)]="pageIndex"
+  (nzPageIndexChange)="onPageChange($event)"
+  [nzShowPagination]="true"
+  nzTableLayout="fixed"
+        class="custom-centered-table" nzSize="middle">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Simbolo</th>
+              <th>Nom. Completo</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (item of this.displayData; track item) {
+            <tr>
+              <td>{{ item.Name }}</td>
+              <td>{{ item.Symbol }}</td>
+              <td>{{ item.FullName }}</td>
+            </tr>
+            }
+          </tbody>
+        </nz-table>
+      </nz-card>
+    </div>
+  </div>
+</div>

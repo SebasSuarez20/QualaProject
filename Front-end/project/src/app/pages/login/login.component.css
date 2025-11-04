@@ -1,0 +1,211 @@
+
+.login-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80") center/cover no-repeat fixed;
+  background-color: #0c0c0c; 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  color: #fff;
+
+ 
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6));
+    z-index: 1;
+  }
+}
+
+.login-container {
+  width: 100%;
+  max-width: 460px;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.login-brand {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.login-brand h1 {
+  font-size: 32px;
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+  letter-spacing: -0.5px;
+}
+
+.brand-accent {
+  color: #40a9ff;
+}
+
+.login-brand p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 15px;
+  margin-top: 6px;
+  font-weight: 600;
+}
+
+.login-card {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 36px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.45);
+}
+
+.login-icon {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.login-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1d1d1d;
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.login-subtitle {
+  text-align: center;
+  margin-bottom: 28px;
+  color: #555;
+}
+
+.login-button {
+  height: 52px;
+  font-size: 17px;
+  font-weight: 600;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  box-shadow: 0 4px 12px rgba(24, 144, 255, 0.25);
+  transition: all 0.3s ease;
+  background: #1890ff !important;
+  border: none;
+}
+
+.login-button:hover {
+  background: #096dd9 !important;
+  box-shadow: 0 6px 16px rgba(24, 144, 255, 0.4);
+}
+
+.login-footer {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.login-footer p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+}
+
+
+/* === ESTILO GLOBAL PARA INPUTS PERSONALIZADOS === */
+.input-global {
+  /* Ancho completo */
+  width: 100% !important;
+  max-width: 100% !important;
+
+  /* Altura y alineación */
+  height: 36px !important;
+  padding: 0 16px !important;
+  font-size: 16px !important;
+  color: #333 !important;
+  line-height: 50px !important;
+
+  /* Borde gris claro visible SIEMPRE */
+  border: 1px solid #d9d9d9 !important;
+  border-radius: 8px !important;
+
+  /* Fondo blanco */
+  background: white !important;
+
+  /* Quitar cualquier estilo por defecto de ng-zorro o navegador */
+  outline: none !important;
+  box-shadow: none !important;
+
+  /* Transición suave al hacer hover o focus */
+  transition: border-color 0.3s ease !important;
+}
+
+/* Hover: borde azul suave */
+.input-global:hover {
+  border-color: #bfbfbf !important;
+}
+
+/* Focus: borde azul de ng-zorro, SIN borde negro ni sombra */
+.input-global:focus {
+  border-color: #1890ff !important;
+  box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.15) !important;
+}
+
+/* Placeholder */
+.input-global::placeholder {
+  color: #bfbfbf !important;
+  font-style: italic !important;
+}
+
+.login-button {
+  /* Más delgado: altura reducida */
+  height: 44px !important;
+
+  /* Texto más pequeño y centrado */
+  font-size: 15px !important;
+  font-weight: 600 !important;
+
+  /* Centrado perfecto */
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important; /* espacio entre texto e ícono */
+
+  /* Estilo visual */
+  border-radius: 10px !important;
+  background: #1890ff !important;
+  border: none !important;
+  color: white !important;
+  box-shadow: 0 3px 8px rgba(24, 144, 255, 0.25) !important;
+  transition: all 0.25s ease !important;
+  width: 100% !important;
+  padding: 0 16px !important;
+}
+
+/* Hover suave */
+.login-button:hover {
+  background: #096dd9 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(24, 144, 255, 0.35) !important;
+}
+
+/* Ícono */
+.login-button i {
+  font-size: 14px !important;
+  margin: 0 !important;
+}

@@ -1,0 +1,96 @@
+<form [formGroup]="formBranch" nz-form nzLayout="vertical">
+    <!-- Fila 1: Código y Descripción -->
+    <nz-row nzGutter="16">
+        <nz-col nzSpan="12">
+            <nz-form-item>
+                <nz-form-label>Descripción</nz-form-label>
+
+                    <input nz-input class="custom-input" formControlName="descripcion"
+                        placeholder="Ingrese la descripción" />
+            </nz-form-item>
+        </nz-col>
+
+          <nz-col nzSpan="12">
+            <nz-form-item>
+                <nz-form-label>Dirección</nz-form-label>
+
+                    <input nz-input class="custom-input" formControlName="direccion"
+                        placeholder="Ingrese la dirección" />
+
+            </nz-form-item>
+        </nz-col>
+
+    </nz-row>
+
+    <!-- Fila 2: Dirección e Identificación -->
+    <nz-row nzGutter="16">
+      
+        <nz-col nzSpan="12">
+            <nz-form-item>
+                <nz-form-label>Identificación</nz-form-label>
+
+                    <input nz-input class="custom-input" formControlName="identificacion"
+                        placeholder="Ingrese la identificación" />
+
+            </nz-form-item>
+        </nz-col>
+
+             <nz-col nzSpan="12">
+            <nz-form-item>
+                <nz-form-label>Fecha de creación</nz-form-label>
+
+                    <input type="date" class="custom-input" [min]="this.currentYear" formControlName="fechaCreacion" />
+            </nz-form-item>
+        </nz-col>
+
+    </nz-row>
+
+    <!-- Fila 3: Fecha de creación -->
+    <nz-row nzGutter="16">
+   
+        <!-- Moneda (sin clase en select) -->
+        <nz-col nzSpan="12">
+            <nz-form-item>
+                <nz-form-label>Moneda</nz-form-label>
+                <nz-form-control>
+                    <nz-select formControlName="monedaId" nzPlaceHolder="Seleccione una moneda" *appRoleDirective="['Admin']">
+                        <nz-option nzLabel="Seleccione una moneda..." [nzValue]="null" [nzDisabled]="true">
+                        </nz-option>
+                        @for (item of this.resultMoney; track item.id) {
+                        <nz-option [nzLabel]="item.name" [nzValue]="item.id"></nz-option>
+                        }
+                    </nz-select>
+
+                      <input type="text" class="custom-input" formControlName="monedaId" *appRoleDirective="['User']" readonly />
+                </nz-form-control>
+
+               
+            </nz-form-item>
+        </nz-col>
+
+         <nz-col nzSpan="12">
+             <nz-form-item>
+            <nz-form-label>Usuario</nz-form-label>
+            <nz-form-control >
+                <nz-select formControlName="userId" nzPlaceHolder="Seleccione un usuario" *appRoleDirective="['Admin']">
+                    <nz-option nzLabel="Seleccione..." [nzValue]="null" [nzDisabled]="true" nzValue="null"></nz-option>
+        
+                    @for (item of this.resultUser; track item.id) {
+                    <nz-option [nzLabel]="item.name" [nzValue]="item.id"></nz-option>
+                    }
+        
+                </nz-select>
+                <input type="text" class="custom-input" formControlName="userId" *appRoleDirective="['User']" readonly />
+            </nz-form-control>
+        </nz-form-item>
+         </nz-col>
+        </nz-row>
+
+
+    <!-- Botones -->
+    <div class="flex justify-end mt-4 gap-2"  *appRoleDirective="['Admin']" >
+        <button nz-button nzType="primary" [disabled]="formBranch.invalid"  (click)="this.onsubmit()">
+            {{ this.formBranch.get('id')?.value!= null ? 'Actualizar' : ' Guardar'}}
+        </button>
+    </div>
+</form>

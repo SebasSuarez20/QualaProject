@@ -1,0 +1,192 @@
+.layout-container {
+  display: flex;
+  height: 100vh;
+  background: #f5f7fa;
+  font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 260px;
+  background: linear-gradient(180deg, #1a3a5f 0%, #142c47 100%);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  height: 100vh;
+  /* ❌ Sin sombra por defecto */
+  box-shadow: none;
+  transition: box-shadow 0.3s ease;
+  overflow-y: auto;
+}
+
+.sidebar:hover {
+  /* ✅ Sombra solo cuando el mouse está encima */
+  box-shadow: 2px 0 12px rgba(0, 0, 0, 0.25);
+}
+
+.sidebar-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 20px; /* Espacio para el panel de usuario */
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 24px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.logo-icon {
+  font-size: 26px;
+  color: #40a9ff;
+}
+
+.logo-section h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.accent {
+  color: #40a9ff;
+}
+
+.main-menu {
+  list-style: none;
+  padding: 20px 0;
+  margin: 0;
+  flex: 1;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border-left: 4px solid transparent;
+}
+
+.menu-item:hover,
+.menu-item.active {
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  border-left: 4px solid #40a9ff;
+}
+
+.menu-item i {
+  font-size: 18px;
+  width: 20px;
+  text-align: center;
+}
+
+/* USER PANEL EN LA PARTE INFERIOR */
+.user-panel-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar-bottom {
+  background: #fff !important;
+  color: #1a3a5f !important;
+  font-weight: bold;
+}
+
+.user-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.username {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.user-role {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.logout-button {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 16px;
+  padding: 8px;
+  border-radius: 50%;
+  transition: background 0.2s ease;
+}
+
+.logout-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+/* MAIN CONTENT */
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.content-area {
+  flex: 1;
+  padding: 28px;
+  overflow-y: auto;
+}
+
+.main-card {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease;
+  border: none;
+}
+
+.main-card:hover {
+  transform: translateY(-3px);
+}
+
+.card-header {
+  padding: 28px 28px 20px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.card-header h1 {
+  font-size: 26px;
+  font-weight: 700;
+  color: #1d1d1d;
+  margin: 0 0 10px 0;
+}
+
+.card-actions {
+  padding: 20px 28px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.card-placeholder {
+  padding: 40px 28px;
+  text-align: center;
+  color: #8c8c8c;
+  font-size: 16px;
+}

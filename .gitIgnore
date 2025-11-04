@@ -1,0 +1,12 @@
+# Archivos de Visual Studio
+*.user
+*.suo
+*.vs
+
+# Carpeta bin/obj
+bin/
+obj/
+
+# Archivos de Angular
+node_modules/
+dist/
